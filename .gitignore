@@ -1,0 +1,6 @@
+.DS_Store
+Thumbs.db
+.vscode/
+application/logs/*.log
+application/cache/*
+application/config/database.php
