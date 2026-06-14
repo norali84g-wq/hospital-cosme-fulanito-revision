@@ -595,7 +595,41 @@
     }
 
     .alerta-item__desc {
-        font-size:
+        font-size: var(--fuente-minima);
+        color: #888780;
+        margin-top: 0.125rem;
+        line-height: 1.4;
+    }
+
+    .actividad-item {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.625rem 1rem;
+        border-bottom: 0.0625rem solid #f4f3ee;
+        font-size: var(--fuente-pequena);
+    }
+
+    .actividad-item:last-child {
+        border-bottom: none;
+    }
+
+    .actividad-item__icono {
+        color: #3B6D11;
+        font-size: 0.875rem;
+        flex-shrink: 0;
+    }
+
+    .actividad-item__texto {
+        flex: 1;
+        color: #2C2C2A;
+    }
+
+    .actividad-item__hora {
+        color: #888780;
+        font-size: var(--fuente-minima);
+        white-space: nowrap;
+    }
     </style>
 </head>
 
