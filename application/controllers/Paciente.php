@@ -32,35 +32,59 @@ class Paciente extends CI_Controller {
     }
 
     private function validarFormulario($id_paciente = null)
-    {
-        $errores  = [];
-        $dni      = $this->input->post('dni');
-        $nombre   = $this->input->post('nombre');
-        $apellido = $this->input->post('apellido');
+{
+    $errores  = [];
+    $dni      = $this->input->post('dni');
+    $nombre   = $this->input->post('nombre');
+    $apellido = $this->input->post('apellido');
+    $email    = $this->input->post('email');
+    $fecha_nac = $this->input->post('fecha_nacimiento');
 
-        if (empty($nombre)) {
-            $errores[] = 'El nombre es obligatorio.';
-        }
-        if (empty($apellido)) {
-            $errores[] = 'El apellido es obligatorio.';
-        }
-        if (empty($dni)) {
-            $errores[] = 'El DNI es obligatorio.';
-        } elseif (!is_numeric($dni)) {
-            $errores[] = 'El DNI solo puede contener numeros.';
-        } else {
-            $id_persona = null;
-            if ($id_paciente) {
-                $paciente   = $this->PacienteModel->obtenerPorId($id_paciente);
-                $id_persona = $paciente ? $paciente->id_persona : null;
-            }
-            if ($this->PacienteModel->dniExiste($dni, $id_persona)) {
-                $errores[] = 'Ya existe un paciente con ese DNI.';
-            }
-        }
-
-        return $errores;
+    if (empty($nombre)) {
+        $errores[] = 'El nombre es obligatorio.';
+    } elseif (strlen(trim($nombre)) < 2) {
+        $errores[] = 'El nombre debe tener al menos 2 caracteres.';
+    } elseif (!preg_match('/^[\p{L} ]+$/u', $nombre)) {
+        $errores[] = 'El nombre solo puede contener letras y espacios. No se permiten numeros ni simbolos.';
     }
+
+    if (empty($apellido)) {
+        $errores[] = 'El apellido es obligatorio.';
+    } elseif (strlen(trim($apellido)) < 2) {
+        $errores[] = 'El apellido debe tener al menos 2 caracteres.';
+    } elseif (!preg_match('/^[\p{L} ]+$/u', $apellido)) {
+        $errores[] = 'El apellido solo puede contener letras y espacios. No se permiten numeros ni simbolos.';
+    }
+
+    if (empty($dni)) {
+        $errores[] = 'El DNI es obligatorio.';
+    } elseif (!preg_match('/^[0-9]{7,8}$/', $dni)) {
+        $errores[] = 'El DNI debe contener entre 7 y 8 digitos numericos sin puntos ni espacios. Ejemplo: 28451901';
+    } else {
+        $id_persona = null;
+        if ($id_paciente) {
+            $paciente   = $this->PacienteModel->obtenerPorId($id_paciente);
+            $id_persona = $paciente ? $paciente->id_persona : null;
+        }
+        if ($this->PacienteModel->dniExiste($dni, $id_persona)) {
+            $errores[] = 'Ya existe un paciente registrado con el DNI ' . $dni . '.';
+        }
+    }
+
+    if (!empty($email)) {
+        if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            $errores[] = 'El email no tiene un formato valido. Ejemplo: nombre@dominio.com';
+        }
+    }
+
+    if (!empty($fecha_nac)) {
+        if ($fecha_nac >= date('Y-m-d')) {
+            $errores[] = 'La fecha de nacimiento debe ser anterior a hoy.';
+        }
+    }
+
+    return $errores;
+}
 
     public function index()
     {
