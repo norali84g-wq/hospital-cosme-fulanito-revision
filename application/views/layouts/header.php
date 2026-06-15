@@ -2,6 +2,17 @@
 <html lang="es">
 
 <head>
+    <!-- Google Analytics 4 — Hospital Cosme Fulanito -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-EKTL5RBBW0"></script>
+    <script>
+    window.dataLayer = window.dataLayer || [];
+
+    function gtag() {
+        dataLayer.push(arguments);
+    }
+    gtag('js', new Date());
+    gtag('config', 'G-EKTL5RBBW0');
+    </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hospital Cosme Fulanito</title>
