@@ -36,7 +36,7 @@
             </div>
             <div>
                 <div class="tarjeta-kpi__numero"><?= $kpis['alertas'] ?></div>
-                <div class="tarjeta-kpi__etiqueta">Alertas activas</div>
+                <div class="tarjeta-kpi__etiqueta">Turnos confirmados hoy</div>
             </div>
         </div>
     </div>
@@ -48,6 +48,12 @@
                 <span class="panel-cuadro__titulo">Turnos del día</span>
                 <a href="<?= site_url('turnos') ?>" class="panel-cuadro__link">Ver todos</a>
             </div>
+
+            <?php if (empty($turnos)): ?>
+            <div style="padding: 1.5rem; text-align: center; color: #888780; font-size: var(--fuente-pequena);">
+                No hay turnos registrados para hoy.
+            </div>
+            <?php else: ?>
             <table class="tabla-turnos">
                 <thead>
                     <tr>
@@ -60,18 +66,19 @@
                 <tbody>
                     <?php foreach ($turnos as $turno): ?>
                     <tr>
-                        <td><?= $turno['hora'] ?></td>
-                        <td><?= $turno['paciente'] ?></td>
-                        <td><?= $turno['medico'] ?></td>
+                        <td><?= $turno->hora ?></td>
+                        <td><?= $turno->paciente ?></td>
+                        <td><?= $turno->medico ?></td>
                         <td>
-                            <span class="estado-badge estado-badge--<?= $turno['estado'] ?>">
-                                <?= ucfirst(str_replace('_', ' ', $turno['estado'])) ?>
+                            <span class="estado-badge estado-badge--<?= $turno->estado ?>">
+                                <?= ucfirst(str_replace('_', ' ', $turno->estado)) ?>
                             </span>
                         </td>
                     </tr>
                     <?php endforeach; ?>
                 </tbody>
             </table>
+            <?php endif; ?>
         </div>
 
         <div class="columna-lateral">
@@ -81,18 +88,25 @@
                     <span class="panel-cuadro__titulo">Guardia</span>
                     <a href="<?= site_url('guardia') ?>" class="panel-cuadro__link">Ver todos</a>
                 </div>
+
+                <?php if (empty($guardia)): ?>
+                <div style="padding: 1.5rem; text-align: center; color: #888780; font-size: var(--fuente-pequena);">
+                    Sin pacientes en guardia.
+                </div>
+                <?php else: ?>
                 <?php foreach ($guardia as $paciente): ?>
                 <div class="fila-guardia">
-                    <span class="prioridad-punto prioridad-punto--<?= $paciente['prioridad'] ?>"></span>
+                    <span class="prioridad-punto prioridad-punto--<?= $paciente->prioridad ?>"></span>
                     <div class="fila-guardia__datos">
-                        <div class="fila-guardia__nombre"><?= $paciente['paciente'] ?></div>
-                        <div class="fila-guardia__motivo"><?= $paciente['motivo'] ?></div>
+                        <div class="fila-guardia__nombre"><?= $paciente->paciente ?></div>
+                        <div class="fila-guardia__motivo"><?= $paciente->motivo ?></div>
                     </div>
-                    <span class="estado-badge estado-badge--<?= $paciente['estado'] ?>">
-                        <?= ucfirst(str_replace('_', ' ', $paciente['estado'])) ?>
+                    <span class="estado-badge estado-badge--<?= $paciente->estado ?>">
+                        <?= ucfirst(str_replace('_', ' ', $paciente->estado)) ?>
                     </span>
                 </div>
                 <?php endforeach; ?>
+                <?php endif; ?>
             </div>
 
             <div class="panel-cuadro">
@@ -103,14 +117,14 @@
                     <i class="bi bi-exclamation-triangle alerta-item__icono alerta-item__icono--amarillo"></i>
                     <div>
                         <div class="alerta-item__titulo">2 turnos sin confirmar</div>
-                        <div class="alerta-item__desc">Requieren confirmación antes de las 10:00</div>
+                        <div class="alerta-item__desc">Hay 2 turnos pendientes de confirmación.</div>
                     </div>
                 </div>
                 <div class="alerta-item">
                     <i class="bi bi-exclamation-triangle alerta-item__icono alerta-item__icono--rojo"></i>
                     <div>
                         <div class="alerta-item__titulo">1 paciente en guardia sin médico</div>
-                        <div class="alerta-item__desc">Asignar médico con urgencia</div>
+                        <div class="alerta-item__desc">Asignar médico con urgencia.</div>
                     </div>
                 </div>
             </div>
