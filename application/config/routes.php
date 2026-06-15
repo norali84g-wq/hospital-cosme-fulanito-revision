@@ -60,5 +60,7 @@ $route['sede/quilmes']       = 'Sede/quilmes';
 $route['sede/berazategui']   = 'Sede/berazategui';
 $route['planilla']              = 'Planilla/index';
 $route['planilla/guardar']      = 'Planilla/guardar';
+$route['planilla/exportar']       = 'Planilla/exportar';
+$route['planilla/exportar_excel'] = 'Planilla/exportar_excel';
 $route['404_override'] = '';
 $route['translate_uri_dashes'] = FALSE;
