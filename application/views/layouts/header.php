@@ -791,6 +791,109 @@
         background: rgba(255, 255, 255, 0.2);
         color: white;
     }
+
+    .campo-formulario {
+        display: flex;
+        flex-direction: column;
+        gap: 0.375rem;
+    }
+
+    .campo-formulario__etiqueta {
+        font-size: var(--fuente-chica);
+        font-weight: 500;
+        color: #444441;
+    }
+
+    .campo-formulario__input {
+        border: 0.0625rem solid #d3d1c7;
+        border-radius: 0.5rem;
+        padding: 0.625rem 0.875rem;
+        font-size: var(--fuente-pequena);
+        color: #2C2C2A;
+        transition: border-color 0.15s;
+        background: white;
+    }
+
+    .campo-formulario__input:focus {
+        outline: none;
+        border-color: #185FA5;
+        box-shadow: 0 0 0 0.1875rem rgba(24, 95, 165, 0.15);
+    }
+
+    .campo-formulario__input[readonly] {
+        background: #f4f3ee;
+        color: #888780;
+    }
+
+    .campo-ficha {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        padding: 0.5rem 0;
+        border-bottom: 0.0625rem solid #f4f3ee;
+        font-size: var(--fuente-pequena);
+    }
+
+    .campo-ficha:last-child {
+        border-bottom: none;
+    }
+
+    .campo-ficha__etiqueta {
+        color: #888780;
+        flex-shrink: 0;
+        margin-right: 1rem;
+    }
+
+    .campo-ficha__valor {
+        color: #2C2C2A;
+        font-weight: 500;
+        text-align: right;
+    }
+
+    .btn-accion {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.25rem;
+        padding: 0.25rem 0.625rem;
+        border-radius: 0.375rem;
+        font-size: var(--fuente-minima);
+        font-weight: 500;
+        text-decoration: none;
+        margin-left: 0.25rem;
+    }
+
+    .btn-accion--ver {
+        background: #E6F1FB;
+        color: #185FA5;
+    }
+
+    .btn-accion--editar {
+        background: #EAF3DE;
+        color: #3B6D11;
+    }
+
+    .btn-accion--ver:hover {
+        background: #185FA5;
+        color: white;
+    }
+
+    .btn-accion--editar:hover {
+        background: #3B6D11;
+        color: white;
+    }
+
+    .mensaje-error {
+        background: #FCEBEB;
+        color: #791F1F;
+        border: 0.0625rem solid #F5C6C6;
+        border-radius: 0.5rem;
+        padding: 0.75rem 1rem;
+        margin-bottom: 1rem;
+        display: flex;
+        align-items: flex-start;
+        gap: 0.5rem;
+        font-size: var(--fuente-pequena);
+    }
     </style>
 </head>
 
