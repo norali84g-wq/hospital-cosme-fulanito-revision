@@ -50,5 +50,13 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 |		my-controller/my-method	-> my_controller/my_method
 */
 $route['default_controller'] = 'Bienvenida';
+$route['default_controller'] = 'Auth';
+$route['auth']               = 'Auth/index';
+$route['auth/ingresar']      = 'Auth/ingresar';
+$route['auth/salir']         = 'Auth/salir';
+$route['panel']              = 'Panel/index';
+$route['sede/la_plata']      = 'Sede/la_plata';
+$route['sede/quilmes']       = 'Sede/quilmes';
+$route['sede/berazategui']   = 'Sede/berazategui';
 $route['404_override'] = '';
 $route['translate_uri_dashes'] = FALSE;
