@@ -780,6 +780,17 @@
         font-size: var(--fuente-pequena);
         font-weight: 500;
     }
+
+    .barra-superior__sede--link {
+        text-decoration: none;
+        cursor: pointer;
+        transition: background 0.15s;
+    }
+
+    .barra-superior__sede--link:hover {
+        background: rgba(255, 255, 255, 0.2);
+        color: white;
+    }
     </style>
 </head>
 
@@ -796,19 +807,31 @@
             <input type="text" class="barra-superior__input" placeholder="Buscar paciente, turno, médico...">
         </div>
 
-        <div class="barra-superior__acciones">
-            <div class="barra-superior__sede">
-                <i class="bi bi-geo-alt"></i>
-                <?= isset($sede) ? $sede : 'Sin sede' ?>
-            </div>
+        <?php
+$rol_actual = isset($rol_usuario) ? $rol_usuario : $this->session->userdata('rol');
+$puede_cambiar_sede = ($rol_actual === 'administrador' || $rol_actual === 'personal');
+?>
 
-            <a href="#" class="barra-superior__boton-icono">
-                <i class="bi bi-bell"></i>
-                <span class="barra-superior__contador-alertas">3</span>
-            </a>
-
-            <a href="#" class="barra-superior__boton-icono">
-                <i class="bi bi-person-circle"></i>
-            </a>
+        <?php if ($puede_cambiar_sede): ?>
+        <a href="<?= site_url('selector_sede') ?>" class="barra-superior__sede barra-superior__sede--link">
+            <i class="bi bi-geo-alt"></i>
+            <?= isset($sede) ? $sede : 'Sin sede' ?>
+            <i class="bi bi-chevron-down" style="font-size:0.625rem; opacity:0.6;"></i>
+        </a>
+        <?php else: ?>
+        <div class="barra-superior__sede">
+            <i class="bi bi-geo-alt"></i>
+            <?= isset($sede) ? $sede : 'Sin sede' ?>
         </div>
+        <?php endif; ?>
+
+        <a href="#" class="barra-superior__boton-icono">
+            <i class="bi bi-bell"></i>
+            <span class="barra-superior__contador-alertas">3</span>
+        </a>
+
+        <a href="#" class="barra-superior__boton-icono">
+            <i class="bi bi-person-circle"></i>
+        </a>
+    </div>
     </div>
