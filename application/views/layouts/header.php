@@ -894,6 +894,50 @@
         gap: 0.5rem;
         font-size: var(--fuente-pequena);
     }
+
+    .slot-turno {
+        border-radius: 0.5rem;
+        padding: 0.875rem;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.25rem;
+        font-size: var(--fuente-pequena);
+        font-weight: 600;
+        transition: all 0.15s;
+    }
+
+    .slot-turno i {
+        font-size: 1.25rem;
+    }
+
+    .slot-turno span {
+        font-size: var(--fuente-minima);
+        font-weight: 400;
+    }
+
+    .slot-turno--disponible {
+        background: #EAF3DE;
+        color: #3B6D11;
+        text-decoration: none;
+        border: 0.0625rem solid #97C459;
+        cursor: pointer;
+    }
+
+    .slot-turno--disponible:hover {
+        background: #3B6D11;
+        color: white;
+        text-decoration: none;
+        transform: translateY(-0.125rem);
+    }
+
+    .slot-turno--ocupado {
+        background: #F4F3EE;
+        color: #888780;
+        border: 0.0625rem solid #D3D1C7;
+        cursor: not-allowed;
+    }
     </style>
 </head>
 
