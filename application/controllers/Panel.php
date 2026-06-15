@@ -7,13 +7,25 @@ class Panel extends CI_Controller {
     {
         parent::__construct();
         $this->load->helper('url');
+        $this->load->library('session');
+        $this->verificarSesion();
+    }
+
+    private function verificarSesion()
+    {
+        if (!$this->session->userdata('logueado')) {
+            redirect(site_url('auth'));
+        }
     }
 
     public function index()
     {
-        $datos['sede']          = 'La Plata';
-        $datos['id_sede']       = 1;
+        $datos['sede']          = $this->session->userdata('nombre_sede');
+        $datos['id_sede']       = $this->session->userdata('id_sede');
         $datos['modulo_activo'] = 'panel';
+        $datos['nombre_usuario']= $this->session->userdata('nombre');
+        $datos['apellido_usuario'] = $this->session->userdata('apellido');
+        $datos['rol_usuario']   = $this->session->userdata('rol');
 
         $datos['kpis'] = [
             'pacientes' => 1540,
@@ -30,11 +42,11 @@ class Panel extends CI_Controller {
         ];
 
         $datos['guardia'] = [
-            ['prioridad' => 'rojo',     'paciente' => 'Nora Villalba', 'motivo' => 'Dolor torácico',    'estado' => 'en_espera'],
-            ['prioridad' => 'amarillo', 'paciente' => 'Pedro Almada',  'motivo' => 'Fractura sospechada','estado' => 'en_atencion'],
-            ['prioridad' => 'amarillo', 'paciente' => 'Iris Montoya',  'motivo' => 'Fiebre alta',        'estado' => 'en_espera'],
-            ['prioridad' => 'verde',    'paciente' => 'Tomás Rivero',  'motivo' => 'Corte superficial',  'estado' => 'finalizado'],
-            ['prioridad' => 'verde',    'paciente' => 'Berta Cáceres', 'motivo' => 'Control post-op',    'estado' => 'cancelado'],
+            ['prioridad' => 'rojo',     'paciente' => 'Nora Villalba', 'motivo' => 'Dolor torácico',     'estado' => 'en_espera'],
+            ['prioridad' => 'amarillo', 'paciente' => 'Pedro Almada',  'motivo' => 'Fractura sospechada', 'estado' => 'en_atencion'],
+            ['prioridad' => 'amarillo', 'paciente' => 'Iris Montoya',  'motivo' => 'Fiebre alta',         'estado' => 'en_espera'],
+            ['prioridad' => 'verde',    'paciente' => 'Tomás Rivero',  'motivo' => 'Corte superficial',   'estado' => 'finalizado'],
+            ['prioridad' => 'verde',    'paciente' => 'Berta Cáceres', 'motivo' => 'Control post-op',     'estado' => 'cancelado'],
         ];
 
         $datos['actividad'] = [
