@@ -630,6 +630,156 @@
         font-size: var(--fuente-minima);
         white-space: nowrap;
     }
+
+    .filtros-planilla {
+        background: white;
+        border: 0.0625rem solid #d3d1c7;
+        border-radius: 0.75rem;
+        padding: 1rem 1.25rem;
+        margin-bottom: 1rem;
+    }
+
+    .filtros-planilla__formulario {
+        display: flex;
+        gap: 1.5rem;
+        align-items: flex-end;
+    }
+
+    .filtro-grupo {
+        display: flex;
+        flex-direction: column;
+        gap: 0.375rem;
+    }
+
+    .filtro-grupo__etiqueta {
+        font-size: var(--fuente-chica);
+        font-weight: 500;
+        color: #444441;
+    }
+
+    .filtro-grupo__select,
+    .filtro-grupo__input {
+        border: 0.0625rem solid #d3d1c7;
+        border-radius: 0.5rem;
+        padding: 0.5rem 0.75rem;
+        font-size: var(--fuente-pequena);
+        color: #2C2C2A;
+        background: white;
+    }
+
+    .tabla-planilla {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: var(--fuente-pequena);
+    }
+
+    .tabla-planilla th {
+        font-size: var(--fuente-minima);
+        font-weight: 600;
+        color: #888780;
+        background: #f8f7f4;
+        padding: 0.625rem 1rem;
+        text-align: left;
+        border-bottom: 0.0625rem solid #d3d1c7;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+    }
+
+    .tabla-planilla td {
+        padding: 0.75rem 1rem;
+        border-bottom: 0.0625rem solid #f4f3ee;
+        vertical-align: middle;
+    }
+
+    .tabla-planilla tr:last-child td {
+        border-bottom: none;
+    }
+
+    .tabla-planilla tbody tr:hover {
+        background: #fafaf8;
+    }
+
+    .tabla-planilla__nombre {
+        font-weight: 500;
+        color: #1a2744;
+    }
+
+    .estado-select {
+        border: 0.0625rem solid #d3d1c7;
+        border-radius: 0.5rem;
+        padding: 0.375rem 0.625rem;
+        font-size: var(--fuente-pequena);
+        background: white;
+        cursor: pointer;
+    }
+
+    .tabla-planilla__obs {
+        width: 100%;
+        border: 0.0625rem solid #d3d1c7;
+        border-radius: 0.5rem;
+        padding: 0.375rem 0.625rem;
+        font-size: var(--fuente-pequena);
+    }
+
+    .btn-guardar {
+        background: #1a2744;
+        color: white;
+        border: none;
+        border-radius: 0.5rem;
+        padding: 0.5rem 1rem;
+        font-size: var(--fuente-pequena);
+        font-weight: 500;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 0.375rem;
+    }
+
+    .btn-guardar:hover {
+        background: #243660;
+    }
+
+    .btn-exportar {
+        background: #1a2744;
+        color: white;
+        border: none;
+        border-radius: 0.5rem;
+        padding: 0.5rem 1rem;
+        font-size: var(--fuente-pequena);
+        font-weight: 500;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 0.375rem;
+        text-decoration: none;
+    }
+
+    .btn-exportar:hover {
+        background: #243660;
+        color: white;
+    }
+
+    .btn-exportar--verde {
+        background: #3B6D11;
+    }
+
+    .btn-exportar--verde:hover {
+        background: #2d5016;
+    }
+
+    .mensaje-exito {
+        background: #EAF3DE;
+        color: #27500A;
+        border: 0.0625rem solid #97C459;
+        border-radius: 0.5rem;
+        padding: 0.75rem 1rem;
+        margin-bottom: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: var(--fuente-pequena);
+        font-weight: 500;
+    }
     </style>
 </head>
 

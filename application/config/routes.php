@@ -58,5 +58,7 @@ $route['panel']              = 'Panel/index';
 $route['sede/la_plata']      = 'Sede/la_plata';
 $route['sede/quilmes']       = 'Sede/quilmes';
 $route['sede/berazategui']   = 'Sede/berazategui';
+$route['planilla']              = 'Planilla/index';
+$route['planilla/guardar']      = 'Planilla/guardar';
 $route['404_override'] = '';
 $route['translate_uri_dashes'] = FALSE;
